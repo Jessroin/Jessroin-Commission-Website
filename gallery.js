@@ -1,14 +1,4 @@
-/* gallery.js:自動找出資料夾裡的作品圖
-   規則:資料夾裡的圖片要命名為 01.jpg、02.jpg、03.jpg…(從 01 開始、數字要連續)
-   副檔名可以是 jpg、png、webp。最多自動讀取 99 張。找到第一個缺號就會停止,所以中間不要跳號。
 
-   兩種讀取方式:
-   1. 有 images/manifest.json(執行 make_thumbs.py 產生)→ 只讀這一個小檔案就知道所有圖的檔名與寬高,
-      格子用小縮圖、點開放大才載入大圖。快很多。
-      清單之後如果又多放了新圖(還沒重新執行 make_thumbs.py),也會自動接著找,不會漏掉。
-   2. 沒有清單 → 退回「同時探測」:先找 01 確認副檔名,之後每 8 張一批同時探測。
-
-   回傳的每一項:{ src:原圖, thumb:小圖(沒有就是原圖), mid:中圖(沒有就是原圖), w, h } */
 (function () {
   var EXTS = ['jpg', 'png', 'webp'];
   var BATCH = 8, TTL = 10 * 60 * 1000;
@@ -16,7 +6,6 @@
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
-  // 試著載入一張圖,成功就回傳網址與寬高,失敗回傳 null
   function loadImg(src) {
     return new Promise(function (resolve) {
       var im = new Image();
@@ -29,7 +18,6 @@
     });
   }
 
-  // 第 i 張:已知副檔名就先試那個,沒有再同時試其他的
   function tryIndex(folder, i, hint) {
     var base = folder + '/' + pad(i) + '.';
     function all(list) {
@@ -42,8 +30,6 @@
     });
   }
 
-  // 從第 start 張開始一批一批同時探測,遇到缺號就停
-  // size:每批同時探測幾張(有清單時只要一次確認下一張,避免一堆 404 請求)
   function scan(folder, max, out, start, hint, size) {
     size = size || BATCH;
     function batch(s) {
@@ -106,7 +92,7 @@
             w: x.w, h: x.h
           };
         });
-        // 清單之後新放的圖(還沒產生縮圖)接著找
+
         return scan(folder, max, out, out.length + 1, out[out.length - 1].src.split('.').pop(), 1).then(function () { return out; });
       }
       return scan(folder, max, out, 1, null).then(function () { return out; });

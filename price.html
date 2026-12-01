@@ -13,32 +13,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 價目表頁專用:加大整體與頁首留白(只影響本頁) */
 .roomy.price-top{padding-top:76px}
-/* 分類按鈕:電腦版在左側(往下捲動時會跟著停住),手機版改成上方可左右滑的一排 */
-.price-top .price-layout{grid-template-columns:max-content minmax(0,1fr);gap:24px;align-items:start}
-@media(min-width:821px){
-  .price-top .price-layout .tabs{padding:8px;gap:6px}
-  .price-top .price-layout .tabs button{padding:8px 18px;white-space:nowrap}
-  .price-top .price-layout .tabs button small{font-size:.75rem}
-}
-/* 平板的橫向捲動列:每個分類也維持一行 */
-@media(min-width:601px){.price-top .tabs button{white-space:nowrap}}
-.price-top .tabs{flex-direction:column;position:sticky;top:96px}
-.price-top .tabs button{text-align:center}
-@media(max-width:820px){
-  .price-top .price-layout{grid-template-columns:1fr}
-  .price-top .tabs{flex-direction:row;position:static;overflow-x:auto}
-  .price-top .tabs button{flex:0 0 auto;min-width:118px;text-align:center}
-}
+.price-top .price-layout{grid-template-columns:max-content minmax(0,1fr);gap:24px}
+.price-top .tabs{top:96px;padding:8px;gap:6px}
+.price-top .tabs button{padding:8px 18px;text-align:center;white-space:nowrap}
+.price-top .tabs button small{font-size:.75rem}
 .price-top .panel{display:flex;flex-direction:column}
 .price-top .panel[hidden]{display:none}
-.price-top .panel .card{order:1}
 .price-top .panel .example{order:2;margin:20px 0 0}
-.price-top .tabs{padding:14px;gap:8px;top:96px}
-.price-top .tabs button{padding:9px 16px}
-.price-top .example{padding:12px;margin-bottom:20px}
-.price-top .card{padding:16px 26px;line-height:1.7}
+.price-top .example.has-img{background:none;border:0;box-shadow:none;padding:0}
+.price-top .example.has-img .car-track,.price-top .example.has-img .car-slide img{border-radius:0}
+.price-top .card{order:1;padding:16px 26px;line-height:1.7}
 .price-top .card h3{margin-bottom:4px}
 .price-top .card p{margin-bottom:6px}
 .price-top .card .list li{margin-bottom:6px}
@@ -46,35 +31,21 @@
 .price-top .meta{margin-top:.5rem}
 .price-top .item+.item{margin-top:16px;padding-top:14px}
 .price-top .item-head{margin-bottom:4px}
-.price-top .addons{gap:6px 10px}
 .price-top .addons li{padding:3px 12px}
 .heart-line::before{content:"♥";color:var(--pink-deep);margin-right:6px}
-/* 範例圖有載入時:拿掉後面的白底、框線、陰影與內距,透明背景的圖就會直接透出頁面底色 */
-.price-top .example.has-img{background:none;border:0;box-shadow:none;padding:0}
-.price-top .example.has-img .car-track,.price-top .example.has-img .car-slide img{border-radius:0}
-.roomy{padding-top:96px;padding-bottom:96px}
-.roomy .sec-title{margin-bottom:56px}
-.roomy .sec-title.order-title{margin-bottom:28px}
-.roomy .lic{gap:32px}
-.roomy .lic .card{padding:30px 26px}
-.roomy .btns{gap:20px!important}
 @media(max-width:820px){
   .roomy.price-top{padding-top:56px}
-  .price-top .price-layout{gap:32px}
-  .roomy{padding-top:68px;padding-bottom:68px}
+  .price-top .price-layout{grid-template-columns:1fr;gap:32px}
+  .price-top .tabs{position:static;padding:14px;gap:8px}
+  .price-top .tabs button{padding:9px 16px}
+  .price-top .tabs button small{font-size:.85rem}
 }
 @media(max-width:600px){
   .roomy.price-top{padding-top:40px}
-  .price-top .card{padding:14px 18px}
-  .roomy{padding-top:56px;padding-bottom:56px}
-  .roomy .sec-title{margin-bottom:36px}
-}
-/* 手機版(600px 以下):放鬆間距、分類按鈕改成三欄排列、價格改成上下排,避免擠在一起 */
-@media(max-width:600px){
   .price-top .price-layout{gap:20px}
-  .price-top .price-layout .tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:6px;padding:10px}
-  .price-top .price-layout .tabs button{min-width:0;padding:8px 4px;font-size:.95rem}
-  .price-top .price-layout .tabs button small{font-size:.72rem;line-height:1.4}
+  .price-top .tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:6px;padding:10px}
+  .price-top .tabs button{min-width:0;padding:8px 4px;font-size:.95rem;white-space:normal}
+  .price-top .tabs button small{font-size:.72rem;line-height:1.4}
   .price-top .card{padding:22px 20px;line-height:1.85}
   .price-top .card h3{margin-bottom:8px}
   .price-top .card p{margin-bottom:10px}
@@ -111,14 +82,7 @@
     <div class="price-layout">
       <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="gummy" aria-selected="false">軟糖</button><button type="button" role="tab" data-tab="doodle" aria-selected="true">塗鴉</button><button type="button" role="tab" data-tab="qq" aria-selected="false">QQ人</button><button type="button" role="tab" data-tab="avatar" aria-selected="false">頭貼</button><button type="button" role="tab" data-tab="half" aria-selected="false">半身</button><button type="button" role="tab" data-tab="full" aria-selected="false">全身／立繪</button><button type="button" role="tab" data-tab="illust" aria-selected="false">插圖</button><button type="button" role="tab" data-tab="sticker" aria-selected="false">貼圖</button><button type="button" role="tab" data-tab="vtuber" aria-selected="false">VTuber</button></div>
       <div class="panels">
-    <!-- 範例圖會自動從資料夾讀取,不用改這個檔案:
-         images/price/gummy/    軟糖
-         images/price/doodle/   塗鴉        images/price/qq/       QQ人
-         images/price/avatar/   頭貼        images/price/half/     半身
-         images/price/full/     全身／立繪   images/price/illust/   插圖
-         images/price/sticker/  貼圖        images/price/vtuber/   VTuber
-         每個資料夾裡的圖片命名為 01.jpg、02.jpg、03.jpg…(數字要連續)。
-         資料夾是空的時,會顯示粉色的「範例圖」佔位框。 -->
+
     <div class="panel" id="doodle">
       <div class="example"><div class="ph"><span>範例圖載入中...</span></div></div>
       <div class="card">
@@ -293,7 +257,7 @@
 
   <section class="wrap section roomy">
     <div class="sec-title order-title"><h2>我要委託</h2><p>請先閱讀委託須知，再使用試算器估價，最後填寫委託表單</p></div>
-    <div class="btns" style="justify-content:center;gap:16px">
+    <div class="btns" style="justify-content:center">
       <a class="btn blue" href="notice.html">委託須知</a>
       <a class="btn" href="calc.html">委託試算</a>
       <a class="btn yellow" href="https://forms.gle/DqZ4vbZ2xWnD6j5UA" target="_blank" rel="noopener">委託表單</a>
@@ -316,11 +280,10 @@
 </footer>
 <script src="gallery.js"></script>
 <script>
-/* 價目表分頁:點上方項目切換內容,網址最後的 #xxx 也能直接開啟對應項目 */
+
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),panels=[].slice.call(document.querySelectorAll('.panel'));
 
-  /* 範例圖最高不超過螢幕高度的 70% */
   function setMax(){
     var max='70vh';
     document.documentElement.style.setProperty('--car-max',max);
@@ -331,14 +294,12 @@
   window.addEventListener('load',setMax);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setMax);
 
-  /* 第一次打開某個項目時,自動讀取 images/price/項目名稱/ 裡的範例圖。
-     只有 1 張就直接顯示;2 張以上自動變成滑頁(箭頭、圓點、手指左右滑) */
   function loadExamples(p){
     var ex=p.querySelector('.example');
     if(!ex||ex.dataset.loaded)return;
     ex.dataset.loaded='1';
     JessGallery.findImages('images/price/'+p.id).then(function(list){
-      if(!list.length){var ph=ex.querySelector('.ph span');if(ph)ph.textContent='範例圖';return;} /* 沒有圖就保留「範例圖」佔位框 */
+      if(!list.length){var ph=ex.querySelector('.ph span');if(ph)ph.textContent='範例圖';return;}
       buildCarousel(ex,list);
     });
   }
@@ -369,13 +330,13 @@
       ex.appendChild(dotBox);
     }
     function current(){return Math.max(0,Math.min(list.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));}
-    /* 到最後一張再按「下一張」會回到第一張,第一張按「上一張」會跳到最後一張(繞回去時直接跳過去,不會整排滑一遍) */
+
     function go(i){
       var n=list.length,wrapped=(i<0||i>=n);
       i=((i%n)+n)%n;
       track.scrollTo({left:i*track.clientWidth,behavior:wrapped?'instant':'smooth'});
     }
-    /* 更新圓點、箭頭,並讓高度貼合目前這張圖 */
+
     function fit(){
       var i=current();
       if(slides[i].offsetHeight)track.style.height=slides[i].offsetHeight+'px';

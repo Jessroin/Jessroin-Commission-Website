@@ -1,13 +1,10 @@
-/* i18n.js 版本:2026-11-05-e(用來確認網站上跑的是不是最新檔案) */
-/* =====================================================================
-   i18n.js  —  潔諾Jessroin 網站的語言切換(中文 / English / 日本語 / 한국어)
-   ===================================================================== */
+
 (function () {
   'use strict';
 
-  var DEFAULT_LANG = 'zh';   // 預設語言: zh / en / ja / ko
-  var AUTO_DETECT  = false;  
-  var FLOATING     = false;  
+  var DEFAULT_LANG = 'zh';
+  var AUTO_DETECT  = false;
+  var FLOATING     = false;
   var STORE_KEY    = 'jess-lang';
 
   var LANGS = [
@@ -19,10 +16,6 @@
   var IDX = { en: 1, ja: 2, ko: 3 };
   if (typeof window !== 'undefined') window.JessI18nVersion = '2026-11-05-e';
 
-  /* ===== 幣值換算(只在 <body data-convert-currency> 的頁面:價目表、委託須知) =====
-     價格一律以新台幣 NT$ 為準,切到其他語言時改顯示概算外幣。
-     RATES 是備用匯率(1 NT$ 約等於多少外幣,依 2026 年 10 月的行情估算);
-     頁面會嘗試抓即時匯率(每 12 小時一次),抓不到就用這組。想手動調整就改這三個數字 */
   var RATES = { en: 0.0307, ja: 4.85, ko: 44 };
   var FX_URL = 'https://open.er-api.com/v6/latest/TWD';
   var FX_URL2 = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json';
@@ -41,7 +34,7 @@
     ja: function () { return '価格は台湾ドル（NT$）で設定しています。表示金額は目安の換算額（1 NT$ ≒ ' + RATES.ja.toFixed(2) + '円' + (RATE_DATE ? '、' + RATE_DATE + 'のレート' : '') + '）で、実際のお支払いはNT$の金額が基準です。'; },
     ko: function () { return '가격은 대만 달러(NT$) 기준입니다. 표시된 금액은 대략적인 환산액(1 NT$ ≈ ' + RATES.ko.toFixed(1) + '원' + (RATE_DATE ? ', ' + RATE_DATE + ' 기준' : '') + ')이며, 실제 결제는 NT$ 금액을 따릅니다.'; }
   };
-  /* 把文字裡的 NT$ 金額換成當地幣值;價目表的加購價「+300」「+100～300」也一起換 */
+
   function money(s, l, both) {
     var f = FMT[l];
     if (!f) return s;
@@ -49,9 +42,8 @@
             .replace(/^\+(\d{1,3}(?:,\d{3})+|\d+)(?:([～~])(\d{1,3}(?:,\d{3})+|\d+))?(?=\s|$)/, function (_, a, sep, b) { return '+' + f(nnum(a)) + (b ? sep + f(nnum(b)) : ''); });
   }
 
-  /* 翻譯表: [ 中文, English, 日本語, 한국어 ] */
   var D = [
-    /* ---------- 共用:選單、頁尾 ---------- */
+
     ['首頁', 'Home', 'ホーム', '홈'],
     ['委託須知', 'Commission Info', 'ご依頼について', '커미션 안내'],
     ['委託價目表', 'Price List', '料金表', '가격표'],
@@ -69,7 +61,6 @@
       '© 2026 潔諾 Jessroin。作品の著作権は作者に帰属します。無断転載・無断使用はご遠慮ください。ご覧いただきありがとうございます ♡',
       '© 2026 潔諾 Jessroin. 작품의 저작권은 작가에게 있으며, 무단 전재 및 사용을 금지합니다. 방문해 주셔서 감사합니다 ♡'],
 
-    /* ---------- 首頁 ---------- */
     ['作品集&委託價目表', 'Portfolio & Price List', '作品集＆料金表', '포트폴리오 & 가격표'],
     ['潔諾Jessroin的作品集與委託價目表。承接正比、Q版、貼圖、塗鴉、插圖、VTuber。',
       'Portfolio and commission price list of Jessroin. Open for regular-proportion characters, chibi, stickers, doodles, illustrations and VTuber.',
@@ -90,7 +81,6 @@
       '캐릭터 디자인 ・ 일러스트 ・ 치비 캐릭터 ・ VTuber'],
     ['看作品', 'View works', '作品を見る', '작품 보기'],
 
-    /* ---------- 委託須知 ---------- */
     ['委託流程', 'Commission Process', 'ご依頼の流れ', '커미션 진행 절차'],
     ['填寫表單', 'Fill out the form', 'フォームに記入', '신청 폼 작성'],
     ['匯款20%\n訂金確定排單', 'Pay 20% deposit\nto secure your slot', '20%の前金を送金\nスケジュール確定', '선금 20% 입금\n작업 순서 확정'],
@@ -257,7 +247,6 @@
     ['PayPal（+5%手續費）', 'PayPal (+5% fee)', 'PayPal（手数料+5%）', 'PayPal (수수료 +5%)'],
     ['超商代碼\n（+32元手續費）', 'Convenience store payment code\n(+NT$32 fee)', 'コンビニ支払いコード\n（手数料+NT$32）', '편의점 결제 코드\n(수수료 +NT$32)'],
 
-    /* ---------- 合作夥伴 ---------- */
     ['承接項目：coverPV／待機畫面／OP／ED／轉場畫面／手書',
       'Services: cover PV / standby screens / OP / ED / transition screens / tegaki (hand-drawn) videos',
       '対応内容：coverPV／待機画面／OP／ED／転換画面／手書き',
@@ -265,7 +254,6 @@
     ['承接項目：Live2D建模', 'Services: Live2D modeling', '対応内容：Live2Dモデリング', '의뢰 항목: Live2D 모델링'],
     ['前往連結', 'Visit link', 'リンクへ', '링크로 이동'],
 
-    /* ---------- 作品集 ---------- */
     ['全部', 'All', 'すべて', '전체'],
     ['QQ人', 'Chibi', 'ちびキャラ', '치비'],
     ['插圖', 'Illustrations', 'イラスト', '일러스트'],
@@ -280,7 +268,6 @@
     ['上一張', 'Previous', '前へ', '이전'],
     ['下一張', 'Next', '次へ', '다음'],
 
-    /* ---------- 委託價目表 (price.html) ---------- */
     ['軟糖', 'Gummy', 'グミ', '젤리'],
     ['塗鴉', 'Doodle', 'ラクガキ', '낙서'],
     ['頭貼', 'Avatar', 'アイコン', '프로필 사진'],
@@ -289,7 +276,7 @@
     ['貼圖', 'Stickers', 'スタンプ', '스티커'],
     ['範例圖', 'Sample Image', 'サンプル画像', '샘플 이미지'],
     ['範例圖載入中...', 'Loading sample image...', 'サンプル画像を読み込み中...', '샘플 이미지 불러오는 중...'],
-    
+
     ['塗鴉（非商業價格）', 'Doodle (Non-commercial)', 'ラクガキ（非商用価格）', '낙서 (비상업 가격)'],
     ['塗鴉驚喜包', 'Doodle Surprise Pack', 'ラクガキサプライズパック', '낙서 서프라이즈 팩'],
     ['可隨意打賞，內容依打賞價格，可能包含頭貼、半身、全身、QQ人、組合頁',
@@ -396,7 +383,6 @@
     ['不確定該選哪一種？請先看', 'Not sure which to choose? Check the ', 'どれを選べばいいか分からない場合は、まず', '어떤 것을 선택해야 할지 모르겠다면 먼저 '],
     ['的授權方面，或委託前直接詢問', ' Licensing section, or ask me before commissioning', 'のライセンス項目をご確認いただくか、事前にご相談ください', '의 라이선스 부분을 확인하거나 의뢰 전 문의해 주세요'],
 
-    /* ---------- 委託計價試算器 ---------- */
     ['委託計價試算器', 'Commission Price Calculator', '依頼料金シミュレーター', '커미션 견적 계산기'],
     ['單項委託內容試算', 'Calculate a Single Item', '単品のお見積り', '단일 항목 견적'],
     ['重置當前試算', 'Reset current calculation', '現在の計算をリセット', '현재 견적 초기화'],
@@ -503,7 +489,6 @@
       '먼저 커미션 안내를 읽고, 견적 계산기로 금액을 확인한 뒤, 마지막으로 의뢰 폼을 작성해 주세요'],
     ['委託表單', 'Commission Form', '依頼フォーム', '의뢰 폼'],
 
-    /* 提示訊息 */
     ['已複製文字結算單！', 'Text receipt copied!', 'テキストをコピーしました！', '텍스트 견적서를 복사했어요!'],
     ['已成功下載結算單圖片！', 'Receipt image downloaded!', '画像をダウンロードしました！', '견적서 이미지를 다운로드했어요!'],
     ['生成圖片失敗，請重試', 'Failed to create the image. Please try again', '画像の作成に失敗しました。もう一度お試しください', '이미지 생성에 실패했어요. 다시 시도해 주세요'],
@@ -513,7 +498,6 @@
     ['已清空結算單', 'Receipt cleared', 'お見積書をクリアしました', '견적서를 비웠어요'],
     ['已自結算單移除項目', 'Item removed from the receipt', 'お見積書から項目を削除しました', '견적서에서 항목을 삭제했어요'],
 
-    /* 複製文字 / 下載圖片內容 */
     ['【委託估價明細】', '【Commission Estimate】', '【ご依頼のお見積り】', '【커미션 견적 내역】'],
     ['底價：', 'Base price: ', '基本料金：', '기본 가격: '],
     ['授權：', 'License: ', 'ライセンス：', '라이선스: '],
@@ -530,7 +514,6 @@
       '1. 20%の前金を送金しスケジュール確定 ＞ 2. 依頼内容の確認 ＞ 3. カラーラフの確認 ＞ 4. 残り80%を送金 ＞ 5. 完成・納品',
       '1. 선금 20% 입금으로 작업 순서 확정 ＞ 2. 의뢰 내용 확인 ＞ 3. 컬러 러프 확인 ＞ 4. 잔금 80% 입금 ＞ 5. 완성본 납품'],
 
-    /* ---------- 補漏:原本沒有對應翻譯的句子 ---------- */
     ['買斷', 'Buyout', '買い切り', '매절'],
     ['個人收藏使用、同人非營利作品使用、可縮放裁切、可註明出處後發布',
       'Personal collection, non-profit doujin works, resizing and cropping allowed, may be posted with credit',
@@ -542,7 +525,6 @@
     ['※ 外幣金額為概算，以新台幣（NT$）為準', '* Amounts are approximate conversions; NT$ prices apply.', '※ 金額は目安の換算額です。実際はNT$の金額が基準です。', '※ 금액은 대략적인 환산액이며 NT$ 금액이 기준입니다.']
   ];
 
-  /* 變動句子對照 */
   var P = [
     ['^(.+) \\| 潔諾Jessroin$', '{1} | 潔諾Jessroin', '{1} | 潔諾Jessroin', '{1} | 潔諾Jessroin'],
     ['^(.+)的頭像$', '{1}’s avatar', '{1}のアイコン', '{1}의 프로필 이미지'],
@@ -727,7 +709,7 @@
     document.documentElement.lang = l === 'zh' ? (origHtmlLang || 'zh-Hant') : LANG_BY[l].html;
     if (l === 'ko') loadKoFont();
     if (obs) obs.disconnect();
-    /* 預設中文且從沒翻譯過:不用掃描整個網頁,也不用開監聽器(省下載入時的運算) */
+
     if (l !== 'zh' || touched) applyAll();
     if (l !== 'zh') { touched = true; startObs(); }
     updateNote();
@@ -759,8 +741,7 @@
     var d = new Date(v);
     return isNaN(d) ? '' : d.toISOString().slice(0, 10);
   }
-  /* 匯率來源:先用 open.er-api.com(每天更新),失敗再用 jsDelivr 上的 currency-api,
-     兩個都失敗就一直用上面 RATES 的備用匯率。抓到的匯率存在瀏覽器 6 小時,不會每次開頁都重抓 */
+
   var FX_SOURCES = [
     function () {
       return fetch(FX_URL).then(function (r) { return r.json(); }).then(function (d) {
@@ -793,7 +774,6 @@
     })(0);
   }
 
-  /* ========== 語言按鈕 ========== */
   var ui = null;
 
   function injectStyle() {
@@ -808,17 +788,17 @@
       '.jl-menu button{display:block;width:100%;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--cocoa,#5A2E3E);font:inherit;text-align:center;cursor:pointer}' +
       '.jl-menu button:hover{background:#FFF1F4}' +
       '.jl-menu button[aria-current="true"]{background:#FFE0E8;font-weight:700}' +
-      /* 導覽列:style.css 已有手機版排序(logo→委託試算→選單另起一行),這裡只要讓新的按鈕容器照同樣的位置排 */
+
       '.nav-actions{display:flex;align-items:center;gap:12px}' +
       '@media(max-width:600px){' +
         'header nav>.nav-actions{order:2;gap:8px}' +
         '.jl-btn{padding:0 10px;font-size:.85rem;line-height:2}' +
       '}' +
-      /* 電腦版:logo 左邊、選單緊接著靠左、語言+委託試算在最右邊 */
+
       '@media(min-width:821px){' +
         'header nav>ul{justify-content:flex-start;margin:0 auto 0 18px}' +
       '}' +
-      /* 價目表頁左側分類條:寬度依文字撐開,每個選項一行 */
+
       '.price-top .price-layout{grid-template-columns:max-content minmax(0,1fr)}' +
       '@media(min-width:601px){.price-top .tabs button{white-space:nowrap}}' +
       '@media(min-width:821px){.price-top .price-layout .tabs button{padding:8px 18px}}' +
@@ -860,7 +840,7 @@
     });
 
     function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-    /* 子選單固定在按鈕正下方置中;太靠近螢幕邊緣時只往內微調,不會被切掉 */
+
     function place() {
       if (wrap.classList.contains('jl-float')) return;
       menu.style.transform = 'translateX(-50%)';

@@ -131,12 +131,12 @@
     if(item.w/item.h>=WIDE_RATIO)f.classList.add('wide');
     var shot=el('div','shot');shot.style.setProperty('--ar',item.w+'/'+item.h);
     var im=el('img');im.decoding='async';
-    if(e.mix>5)im.loading='lazy'; /* 前幾張馬上載入,其餘捲到附近才載入 */
-    im.onerror=function(){im.onerror=null;if(im.src.indexOf(item.src)<0)im.src=item.src;}; /* 縮圖不見時退回原圖 */
+    if(e.mix>5)im.loading='lazy';
+    im.onerror=function(){im.onerror=null;if(im.src.indexOf(item.src)<0)im.src=item.src;};
     im.src=item.thumb||item.src;im.alt=cat.name+' '+(e.idx+1);
     f.dataset.full=item.src;f.dataset.mid=item.mid||item.src;
     shot.appendChild(im);f.appendChild(shot);
-    /* 點圖片放大(和 VTuber 頁一樣用燈箱),可左右切換目前看得到的所有圖 */
+
     f.classList.add('zoomable');f.tabIndex=0;f.setAttribute('role','button');
     f.setAttribute('aria-label','放大檢視 '+im.alt);
     function openZoom(){
@@ -185,7 +185,7 @@
     var s=lbState,n=s.imgs.length;
     s.cur=(k+n)%n;
     var it=s.imgs[s.cur];
-    /* 先秒開中圖,原圖在背景載好再換上去(不用等大檔) */
+
     var idx=s.cur,m=it.mid||it.thumb;
     lb.img.onerror=function(){lb.img.onerror=null;lb.img.src=it.src;};
     if(m&&m!==it.src){

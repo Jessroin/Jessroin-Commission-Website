@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* 自我介紹:兩句各一行,不換行(字太長時由下方的小程式自動縮小字級) */
+
 .hero-text{min-width:0}
 .hero-text h1,.hero-text .lead{white-space:nowrap}
 </style>
@@ -76,8 +76,7 @@
 
 <script src="gallery.js"></script>
 <script>
-/* 讓「哈囉～這裡是潔諾！」和「目前有8年接案經歷…」各佔一行:放不下時自動縮小字級;
-   縮到 12px 還是放不下(例如手機上的英文版),才允許換行 */
+
 (function(){
   var MIN_PX=12;
   function fit(){
@@ -123,7 +122,7 @@
       if(hidden)d.setAttribute('aria-hidden','true');
       var im=document.createElement('img');im.alt=hidden?'':'作品 '+(i+1);
       im.decoding='async';
-      im.onerror=function(){im.onerror=null;if(im.src.indexOf(item.src)<0)im.src=item.src;}; /* 縮圖不見時退回原圖 */
+      im.onerror=function(){im.onerror=null;if(im.src.indexOf(item.src)<0)im.src=item.src;};
       im.src=item.thumb||item.src;
       d.appendChild(im);return d;
     }
