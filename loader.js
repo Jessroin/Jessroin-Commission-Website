@@ -88,7 +88,7 @@
 })();
 
 /* ===== 彩蛋:每一頁左下角探頭的小人,點一下跳出圖片 =====
-   圖片:images/egg-peek.png(探頭)、images/egg-pop.jpg(跳出);點跳出的圖會前往委託價目表 */
+   圖片:images/egg-peek.jpg(探頭)、images/egg-pop.jpg(跳出);點跳出的圖會前往委託價目表 */
 (function(){
   var css=
    '#egg-peek{position:fixed;left:0;bottom:22px;z-index:30;width:104px;padding:0;border:0;background:none;cursor:pointer;transform:translateX(-34%);transition:transform .35s cubic-bezier(.3,1.5,.5,1);animation:egg-in .9s .8s both cubic-bezier(.3,1.5,.5,1)}'+
@@ -105,7 +105,7 @@
   function init(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement('div');
-    wrap.innerHTML='<button type="button" id="egg-peek" aria-label="小彩蛋"><img src="images/egg-peek.png" alt=""></button>'+
+    wrap.innerHTML='<button type="button" id="egg-peek" aria-label="小彩蛋"><img src="images/egg-peek.jpg" alt=""></button>'+
       '<div id="egg-pop" role="dialog" aria-label="彩蛋"><div class="egg-box"><a href="price.html"><img src="images/egg-pop.jpg" alt="老闆，看看我。我快要吃不起飯了，看一眼我的委託價目表"></a><button type="button" class="egg-x" aria-label="關閉">✕</button></div></div>';
     while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
     var pop=document.getElementById('egg-pop');

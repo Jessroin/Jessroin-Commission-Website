@@ -43,10 +43,12 @@
   }
 
   // 從第 start 張開始一批一批同時探測,遇到缺號就停
-  function scan(folder, max, out, start, hint) {
+  // size:每批同時探測幾張(有清單時只要一次確認下一張,避免一堆 404 請求)
+  function scan(folder, max, out, start, hint, size) {
+    size = size || BATCH;
     function batch(s) {
       if (s > max) return Promise.resolve();
-      var end = Math.min(s + BATCH - 1, max), ps = [], i;
+      var end = Math.min(s + size - 1, max), ps = [], i;
       for (i = s; i <= end; i++) ps.push(tryIndex(folder, i, hint));
       return Promise.all(ps).then(function (rs) {
         for (var k = 0; k < rs.length; k++) {
@@ -105,7 +107,7 @@
           };
         });
         // 清單之後新放的圖(還沒產生縮圖)接著找
-        return scan(folder, max, out, out.length + 1, out[out.length - 1].src.split('.').pop()).then(function () { return out; });
+        return scan(folder, max, out, out.length + 1, out[out.length - 1].src.split('.').pop(), 1).then(function () { return out; });
       }
       return scan(folder, max, out, 1, null).then(function () { return out; });
     }).then(function (out) {
