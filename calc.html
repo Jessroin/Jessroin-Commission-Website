@@ -23,7 +23,7 @@
                         pink: {50:'#FFF1F4',100:'#FFE0E8',200:'#FFC2D1',300:'#FFA7BC',400:'#FF8FAB',500:'#E0507A',600:'#C2456B',700:'#A5355A'},
                         rose: {50:'#FFF1F4',100:'#FFE0E8',200:'#FFC2D1',300:'#FFA7BC',400:'#FF8FAB',500:'#E0507A',600:'#C2456B',700:'#A5355A'},
                         purple: {50:'#FFF8E1',100:'#FFF0C2',200:'#FFE8A3',300:'#FFDB75',400:'#F5C842',500:'#D9A400',600:'#8A6300',700:'#7A5A00',900:'#5A2E3E'},
-                        sky: {50:'#EEF8FD',100:'#DFF1FA',200:'#BFE6F7',300:'#9ED6EE',400:'#6FBFE0',500:'#3F9FC8',600:'#2A7FA6',900:'#5A2E3E'},
+                        sky: {50:'#EEF8FD',100:'#DFF1FA',200:'#BFE6F7',300:'#9ED6EE',400:'#6FBFE0',500:'#3F9FC8',600:'#236E90',900:'#5A2E3E'},
                         amber: {50:'#FFF9E3',100:'#FFF0C2',200:'#FFE8A3',400:'#FFD25A',500:'#F5B800',600:'#8A6300'}
                     },
                     fontFamily: {
@@ -60,6 +60,7 @@
 <style>
 
 .calc footer{padding-bottom:110px}
+.calc input:focus-visible,.calc select:focus-visible,#urgent-toggle-btn:has(:focus-visible){outline:3px solid var(--berry);outline-offset:2px}
 
 #sticky-cart-bar{position:fixed;left:50%;bottom:28px;z-index:40;width:min(560px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid var(--cocoa,#5A2E3E);border-radius:999px;box-shadow:0 4px 0 rgba(90,46,62,.22),0 12px 28px rgba(255,143,171,.28);transform:translate(-50%,24px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s,visibility 0s .3s}
 #sticky-cart-bar.is-visible{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s,visibility 0s}
@@ -79,7 +80,7 @@
             <li><a href="works.html">作品集</a></li>
             <li><a href="partners.html">合作夥伴</a></li>
         </ul>
-        <a class="btn sm" href="calc.html" style="pointer-events:none">委託試算</a>
+        <a class="btn sm" href="calc.html" aria-current="page">委託試算</a>
       </nav>
     </header>
 
@@ -92,27 +93,27 @@
             <div class="calc-panel lg:col-span-7 bg-white rounded-2xl p-6 shadow-xs border border-slate-200/60 space-y-6">
                 <div class="border-b border-slate-100 pb-4 flex justify-between items-center">
                     <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-sliders text-rose-400"></i> 單項委託內容試算
+                        <i class="fa-solid fa-sliders text-rose-400" aria-hidden="true"></i> 單項委託內容試算
                     </h2>
                     <button onclick="resetCalculator()" class="text-xs text-slate-400 hover:text-rose-500 flex items-center gap-1 transition">
-                        <i class="fa-solid fa-rotate-left"></i> 重置當前試算
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 重置當前試算
                     </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">委託人暱稱 / ID</label>
+                        <label for="client-name" class="block text-xs font-semibold text-slate-600 mb-1">委託人暱稱 / ID</label>
                         <input type="text" id="client-name" placeholder="例如：Alex" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-300 focus:border-rose-400 transition" oninput="updateLivePreview()">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">日期</label>
+                        <label for="receipt-date-input" class="block text-xs font-semibold text-slate-600 mb-1">日期</label>
                         <input type="date" id="receipt-date-input" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-300 focus:border-rose-400 transition" onchange="updateDateFromInput()">
                     </div>
                 </div>
 
                 <div class="space-y-2">
                     <label class="block text-xs font-semibold text-slate-600 flex items-center justify-between">
-                        <span><i class="fa-solid fa-palette text-pink-400 me-1"></i>基本項目</span>
+                        <span><i class="fa-solid fa-palette text-pink-400 me-1" aria-hidden="true"></i>基本項目</span>
                     </label>
 
                     <div class="space-y-2 text-xs">
@@ -211,8 +212,8 @@
 
                 <div class="bg-sky-50/50 p-3.5 rounded-xl border border-sky-100 space-y-2">
                     <label class="block text-xs font-bold text-sky-900 flex items-center justify-between">
-                        <span><i class="fa-solid fa-icons text-sky-500 me-1"></i>貼圖 / 徽章</span>
-                        <span class="text-[10px] text-sky-500 font-normal">標價已含普通商用 (x2)</span>
+                        <span><i class="fa-solid fa-icons text-sky-500 me-1" aria-hidden="true"></i>貼圖 / 徽章</span>
+                        <span class="text-[10px] text-sky-600 font-normal">標價已含普通商用 (x2)</span>
                     </label>
                     <div class="space-y-2 text-xs">
                         <div class="grid grid-cols-2 gap-2">
@@ -244,8 +245,8 @@
 
                 <div class="bg-purple-50/50 p-3.5 rounded-xl border border-purple-100 space-y-3">
                     <label class="block text-xs font-bold text-purple-900 flex items-center justify-between">
-                        <span><i class="fa-solid fa-person-rays text-purple-500 me-1"></i>VTuber</span>
-                        <span class="text-[10px] text-purple-500 font-normal">標價已含普通商用 (x2)</span>
+                        <span><i class="fa-solid fa-person-rays text-purple-500 me-1" aria-hidden="true"></i>VTuber</span>
+                        <span class="text-[10px] text-purple-600 font-normal">標價已含普通商用 (x2)</span>
                     </label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <button onclick="selectLive2dPreset('chibi')" id="l2d-btn-chibi" class="text-xs border border-purple-200/80 bg-white hover:border-purple-300 p-2.5 rounded-lg text-left transition flex flex-col justify-between shadow-2xs">
@@ -264,7 +265,7 @@
 
                     <div id="l2d-addons-chibi" class="hidden bg-white/90 p-3 rounded-lg border border-purple-100 space-y-2">
                         <div class="text-[11px] font-bold text-purple-900 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-plus text-purple-400"></i> Q版全身拆建模型 - 快速加購選項：
+                            <i class="fa-solid fa-circle-plus text-purple-400" aria-hidden="true"></i> Q版全身拆建模型 - 快速加購選項：
                         </div>
                         <div class="flex flex-wrap gap-1.5">
                             <button onclick="addPresetAddon('獸耳尾巴', 300)" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-700 px-2.5 py-1 rounded-md transition font-medium border border-purple-100">
@@ -284,7 +285,7 @@
 
                     <div id="l2d-addons-half" class="hidden bg-white/90 p-3 rounded-lg border border-purple-100 space-y-2">
                         <div class="text-[11px] font-bold text-purple-900 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-plus text-purple-400"></i> 半身拆建模型 - 快速加購選項：
+                            <i class="fa-solid fa-circle-plus text-purple-400" aria-hidden="true"></i> 半身拆建模型 - 快速加購選項：
                         </div>
                         <div class="flex flex-wrap gap-1.5">
                             <button onclick="addPresetAddon('獸耳', 400)" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-700 px-2.5 py-1 rounded-md transition font-medium border border-purple-100">
@@ -304,7 +305,7 @@
 
                     <div id="l2d-addons-full" class="hidden bg-white/90 p-3 rounded-lg border border-purple-100 space-y-2">
                         <div class="text-[11px] font-bold text-purple-900 flex items-center gap-1">
-                            <i class="fa-solid fa-circle-plus text-purple-400"></i> 全身拆建模型 - 快速加購選項：
+                            <i class="fa-solid fa-circle-plus text-purple-400" aria-hidden="true"></i> 全身拆建模型 - 快速加購選項：
                         </div>
                         <div class="flex flex-wrap gap-1.5">
                             <button onclick="addPresetAddon('獸耳尾巴', 500)" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-700 px-2.5 py-1 rounded-md transition font-medium border border-purple-100">
@@ -328,12 +329,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">當前試算項目名稱</label>
+                        <label for="project-title" class="block text-xs font-semibold text-slate-600 mb-1">當前試算項目名稱</label>
                         <input type="text" id="project-title" placeholder="例如：QQ人精緻上色" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-400 transition" oninput="updateLivePreview()">
                     </div>
                     <div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="text-xs font-semibold text-slate-600">非商用基本底價 (NT$)</label>
+                            <label for="base-price" class="text-xs font-semibold text-slate-600">非商用基本底價 (NT$)</label>
                             <span id="base-price-hint" class="text-[10px] text-amber-600 hidden font-medium">（已折算非商底價）</span>
                         </div>
                         <div class="flex items-center gap-1">
@@ -345,8 +346,8 @@
 
                 <div class="grid grid-cols-1 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">
-                            <i class="fa-solid fa-copyright text-sky-400 me-1"></i>授權用途 / 買斷類型
+                        <label for="usage-type" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                            <i class="fa-solid fa-copyright text-sky-400 me-1" aria-hidden="true"></i>授權用途 / 買斷類型
                         </label>
                         <select id="usage-type" onchange="updateUsageDesc(); updateLivePreview();" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-300 bg-white font-medium text-slate-700">
                             <option value="1" data-desc="個人私人收藏、頭貼、非公開展示或個人發文">個人非商用 (原價 x1.0)</option>
@@ -361,8 +362,8 @@
 
                     <div>
                         <label id="urgent-toggle-btn" class="sm:w-60 cursor-pointer flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-semibold text-xs hover:bg-amber-50 hover:border-amber-200 transition select-none h-[38px]">
-                            <input type="checkbox" id="urgent-check" onchange="toggleUrgent(); updateLivePreview();" class="hidden">
-                            <i class="fa-solid fa-bolt text-slate-400" id="urgent-icon"></i>
+                            <input type="checkbox" id="urgent-check" onchange="toggleUrgent(); updateLivePreview();" class="sr-only">
+                            <i class="fa-solid fa-bolt text-slate-400" aria-hidden="true" id="urgent-icon"></i>
                             <span id="urgent-text">加急處理 (x1.5)</span>
                         </label>
                     </div>
@@ -371,10 +372,10 @@
                 <div class="space-y-2.5">
                     <div class="flex justify-between items-center">
                         <label class="text-xs font-semibold text-slate-600 flex items-center gap-1">
-                            <i class="fa-solid fa-plus-circle text-emerald-400"></i> 其他加價細項 (例：複雜服飾、道具、加人)
+                            <i class="fa-solid fa-plus-circle text-emerald-400" aria-hidden="true"></i> 其他加價細項 (例：複雜服飾、道具、加人)
                         </label>
-                        <button onclick="addAddonRow()" class="text-xs text-pink-600 hover:text-pink-700 font-medium flex items-center gap-1 bg-pink-50 px-2.5 py-1 rounded-lg hover:bg-pink-100 transition">
-                            <i class="fa-solid fa-plus"></i> 新增加價
+                        <button onclick="addAddonRow()" class="text-xs text-pink-700 font-medium flex items-center gap-1 bg-pink-50 px-2.5 py-1 rounded-lg hover:bg-pink-100 transition">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i> 新增加價
                         </button>
                     </div>
                     <div id="addons-container" class="space-y-2">
@@ -387,7 +388,7 @@
                         <div class="text-2xl font-black text-pink-500 font-mono" id="current-item-total">NT$ 600</div>
                     </div>
                     <button onclick="addToReceipt()" class="w-full sm:w-auto bg-pink-400 hover:bg-pink-300 text-slate-800 font-bold px-8 py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 text-sm transition">
-                        <i class="fa-solid fa-cart-plus"></i> 加入
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> 加入
                     </button>
                 </div>
 
@@ -395,8 +396,8 @@
 
             <div class="lg:col-span-5 sticky top-20">
                 <div class="text-xs font-semibold text-slate-400 mb-2 flex justify-between items-center px-1">
-                    <span><i class="fa-solid fa-receipt me-1"></i> 收據預覽</span>
-                    <span id="receipt-count-badge" class="bg-pink-50 text-pink-600 px-2 py-0.5 rounded-full text-[10px] font-medium border border-pink-100">已加入 0 個項目</span>
+                    <span><i class="fa-solid fa-receipt me-1" aria-hidden="true"></i> 收據預覽</span>
+                    <span id="receipt-count-badge" class="bg-pink-50 text-pink-700 px-2 py-0.5 rounded-full text-[10px] font-medium border border-pink-100">已加入 0 個項目</span>
                 </div>
 
                 <div id="receipt-card" data-fx-both class="calc-receipt bg-white text-slate-800 rounded-t-xl shadow-md border border-slate-200/60 relative font-mono select-none overflow-hidden">
@@ -450,13 +451,13 @@
 
                 <div class="mt-6 space-y-2">
                     <button onclick="copyReceiptText()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 text-xs transition">
-                        <i class="fa-regular fa-copy"></i> 複製文字結算單
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i> 複製文字結算單
                     </button>
-                    <button onclick="downloadReceiptImage()" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 font-medium py-2 rounded-xl flex items-center justify-center gap-1.5 text-xs transition">
-                        <i class="fa-solid fa-file-image"></i> 下載圖片 (PNG 圖檔)
+                    <button onclick="downloadReceiptImage()" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-medium py-2 rounded-xl flex items-center justify-center gap-1.5 text-xs transition">
+                        <i class="fa-solid fa-file-image" aria-hidden="true"></i> 下載圖片 (PNG 圖檔)
                     </button>
                     <button onclick="clearAllReceiptItems()" class="w-full bg-white hover:bg-slate-50 text-slate-400 hover:text-slate-600 border border-slate-200 font-medium py-1.5 rounded-xl flex items-center justify-center gap-1.5 text-[11px] transition">
-                        <i class="fa-solid fa-trash-can"></i> 清空結算單所有項目
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i> 清空結算單所有項目
                     </button>
                 </div>
             </div>
@@ -466,7 +467,7 @@
     <div id="sticky-cart-bar" aria-hidden="true">
         <div class="flex items-center gap-3 min-w-0 flex-1">
             <div class="w-10 h-10 rounded-full bg-pink-100 border border-[#5A2E3E] flex items-center justify-center shrink-0 text-pink-600 font-bold">
-                <i class="fa-solid fa-paint-brush text-sm"></i>
+                <i class="fa-solid fa-paint-brush text-sm" aria-hidden="true"></i>
             </div>
             <div class="truncate min-w-0">
                 <div class="text-xs text-slate-500 font-medium truncate" id="float-item-title"></div>
@@ -474,7 +475,7 @@
             </div>
         </div>
         <button onclick="addToReceipt()" class="shrink-0 bg-pink-400 hover:bg-pink-300 text-slate-900 border border-[#5A2E3E] font-bold px-5 py-2.5 rounded-full shadow-xs flex items-center gap-2 text-xs transition active:scale-95">
-            <i class="fa-solid fa-cart-plus"></i> 加入購物車
+            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> 加入購物車
         </button>
     </div>
 
@@ -501,8 +502,8 @@
       </div>
     </footer>
 
-    <div id="toast" class="fixed bottom-28 right-5 bg-slate-900/90 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-28 right-5 bg-slate-900/90 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400" aria-hidden="true"></i>
         <span id="toast-msg">已複製文字結算單！</span>
     </div>
 
@@ -536,14 +537,14 @@
             const icon = document.getElementById('urgent-icon');
 
             if (urgentCheck.checked) {
-                btn.classList.add('bg-amber-400', 'border-amber-400', 'text-white');
+                btn.classList.add('bg-amber-400', 'border-amber-400', 'text-slate-800');
                 btn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-600');
-                icon.classList.add('text-amber-100');
+                icon.classList.add('text-slate-800');
                 icon.classList.remove('text-slate-400');
             } else {
-                btn.classList.remove('bg-amber-400', 'border-amber-400', 'text-white');
+                btn.classList.remove('bg-amber-400', 'border-amber-400', 'text-slate-800');
                 btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-600');
-                icon.classList.remove('text-amber-100');
+                icon.classList.remove('text-slate-800');
                 icon.classList.add('text-slate-400');
             }
         }
@@ -610,17 +611,17 @@
                 const div = document.createElement('div');
                 div.className = 'flex items-center gap-2 bg-slate-50 p-1.5 rounded-lg border border-slate-200/60';
                 div.innerHTML = `
-                    <input type="text" value="${escapeHtml(item.name)}" placeholder="例如：複雜背景/服飾"
+                    <input type="text" aria-label="加價項目名稱" value="${escapeHtml(item.name)}" placeholder="例如：複雜背景/服飾"
                         oninput="updateAddonName(${item.id}, this.value)"
                         class="flex-1 px-2.5 py-1 text-xs border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-pink-300">
                     <div class="flex items-center gap-1">
                         <span class="text-xs text-slate-400">+$</span>
-                        <input type="number" value="${item.price}" min="0" step="50"
+                        <input type="number" aria-label="加價金額" value="${item.price}" min="0" step="50"
                             oninput="updateAddonPrice(${item.id}, this.value)"
                             class="w-20 px-2 py-1 text-xs font-semibold text-right border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-pink-300">
                     </div>
-                    <button onclick="removeAddonRow(${item.id})" class="text-slate-400 hover:text-red-500 p-1 text-xs transition">
-                        <i class="fa-solid fa-xmark"></i>
+                    <button type="button" aria-label="移除此加價項目" onclick="removeAddonRow(${item.id})" class="text-slate-400 hover:text-red-500 p-1 text-xs transition">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
                 `;
                 container.appendChild(div);
@@ -763,9 +764,9 @@
                                 ${escapeHtml(item.title)}
                             </div>
                             <div class="flex items-center gap-2">
-                                <span class="font-black text-pink-500 font-mono text-sm">NT$ ${item.totalPrice.toLocaleString()}</span>
-                                <button onclick="removeReceiptItem(${item.id})" class="text-slate-300 hover:text-red-500 transition text-xs p-0.5">
-                                    <i class="fa-solid fa-trash-can"></i>
+                                <span class="font-black text-pink-600 font-mono text-sm">NT$ ${item.totalPrice.toLocaleString()}</span>
+                                <button type="button" aria-label="移除此項目" onclick="removeReceiptItem(${item.id})" class="text-slate-500 hover:text-red-500 transition text-xs p-0.5">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>

@@ -265,6 +265,14 @@
     ['圖片準備中', 'Image coming soon', '画像準備中', '이미지 준비 중'],
     ['這支影片無法播放:請確認檔案存在,且是 MP4(H.264)格式', 'This video cannot be played. Please check that the file exists and is in MP4 (H.264) format', 'この動画は再生できません。ファイルが存在するか、MP4（H.264）形式かご確認ください', '이 영상을 재생할 수 없어요. 파일이 있는지, MP4(H.264) 형식인지 확인해 주세요'],
     ['關閉', 'Close', '閉じる', '닫기'],
+    ['暫停動畫', 'Pause animation', 'アニメーションを停止', '애니메이션 일시정지'],
+    ['播放動畫', 'Play animation', 'アニメーションを再生', '애니메이션 재생'],
+    ['作品放大檢視', 'Artwork viewer', '作品の拡大表示', '작품 확대 보기'],
+    ['加價項目名稱', 'Add-on name', '追加項目名', '추가 항목 이름'],
+    ['加價金額', 'Add-on price', '追加料金', '추가 금액'],
+    ['移除此加價項目', 'Remove this add-on', 'この追加項目を削除', '이 추가 항목 삭제'],
+    ['移除此項目', 'Remove this item', 'この項目を削除', '이 항목 삭제'],
+    ['授權等級對照表', 'License tier table', 'ライセンス区分表', '라이선스 등급표'],
     ['上一張', 'Previous', '前へ', '이전'],
     ['下一張', 'Next', '次へ', '다음'],
 
@@ -820,13 +828,13 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'jl-btn';
-    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-controls', 'jl-menu');
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Language');
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="jl-cur"></span>';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="sr-only">Language: </span><span class="jl-cur"></span>';
 
     var menu = document.createElement('ul');
     menu.className = 'jl-menu';
+    menu.id = 'jl-menu';
     menu.hidden = true;
     LANGS.forEach(function (x) {
       var li = document.createElement('li');

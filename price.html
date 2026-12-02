@@ -79,6 +79,7 @@
 
 <main>
   <section class="wrap section roomy price-top">
+    <h1 class="sr-only">委託價目表</h1>
     <div class="price-layout">
       <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="gummy" aria-selected="false">軟糖</button><button type="button" role="tab" data-tab="doodle" aria-selected="true">塗鴉</button><button type="button" role="tab" data-tab="qq" aria-selected="false">QQ人</button><button type="button" role="tab" data-tab="avatar" aria-selected="false">頭貼</button><button type="button" role="tab" data-tab="half" aria-selected="false">半身</button><button type="button" role="tab" data-tab="full" aria-selected="false">全身／立繪</button><button type="button" role="tab" data-tab="illust" aria-selected="false">插圖</button><button type="button" role="tab" data-tab="sticker" aria-selected="false">貼圖</button><button type="button" role="tab" data-tab="vtuber" aria-selected="false">VTuber</button></div>
       <div class="panels">
@@ -283,6 +284,15 @@
 
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),panels=[].slice.call(document.querySelectorAll('.panel'));
+  tabs.forEach(function(t,i){
+    t.id='tab-'+t.dataset.tab;t.setAttribute('aria-controls',t.dataset.tab);
+    var p=document.getElementById(t.dataset.tab);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);
+    t.addEventListener('keydown',function(e){
+      var k={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+      var j=e.key==='Home'?0:e.key==='End'?tabs.length-1:k?(i+k+tabs.length)%tabs.length:-1;
+      if(j<0)return;e.preventDefault();tabs[j].focus();tabs[j].click();
+    });
+  });
 
   function setMax(){
     var max='70vh';
@@ -307,7 +317,7 @@
   function buildCarousel(ex,list){
     ex.innerHTML='';ex.classList.add('has-img');
     var wrap=document.createElement('div');wrap.className='carousel';
-    var track=document.createElement('div');track.className='car-track';
+    var track=document.createElement('div');track.className='car-track';track.tabIndex=0;track.setAttribute('role','region');track.setAttribute('aria-label','範例圖');
     var slides=list.map(function(item,i){
       var s=document.createElement('div');s.className='car-slide';
       var im=document.createElement('img');im.decoding='async';if(i>0)im.loading='lazy';
@@ -354,7 +364,7 @@
   }
 
   function show(id){
-    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id);});
+    tabs.forEach(function(t){var on=t.dataset.tab===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
     panels.forEach(function(p){
       p.hidden=(p.id!==id);
       if(p.id===id){loadExamples(p);var e=p.querySelector('.example');if(e&&e._fit)e._fit();}

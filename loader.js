@@ -91,24 +91,44 @@
    '#egg-peek:hover,#egg-peek:focus-visible{transform:translateX(-4%)}'+
    '@keyframes egg-in{from{transform:translateX(-110%)}to{transform:translateX(-34%)}}'+
    '#egg-pop{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(90,46,62,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}'+
-   '#egg-pop.on{opacity:1;visibility:visible}'+
+   '#egg-pop.on{opacity:1;visibility:visible;transition:opacity .25s}'+
    '#egg-pop .egg-box{position:relative;max-width:min(680px,100%);transform:scale(.6) rotate(-4deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}'+
    '#egg-pop.on .egg-box{transform:scale(1) rotate(0)}'+
    '#egg-pop .egg-box img{display:block;width:100%;max-height:82vh;object-fit:contain;background:#fff;border:1.5px solid #5A2E3E;border-radius:22px;box-shadow:0 10px 30px rgba(255,143,171,.35)}'+
-   '#egg-pop .egg-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1.5px solid #5A2E3E;background:#FF8FAB;color:#fff;font:700 18px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #5A2E3E;padding:0}'+
+   '#egg-pop .egg-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1.5px solid #5A2E3E;background:#FF8FAB;color:#5A2E3E;font:700 18px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #5A2E3E;padding:0}'+
    '@media(max-width:600px){#egg-peek{width:78px;bottom:14px}}';
   function init(){
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement('div');
     wrap.innerHTML='<button type="button" id="egg-peek" aria-label="小彩蛋"><img src="images/egg-peek.jpg" alt=""></button>'+
-      '<div id="egg-pop" role="dialog" aria-label="彩蛋"><div class="egg-box"><a href="price.html"><img src="images/egg-pop.jpg" alt="老闆，看看我。我快要吃不起飯了，看一眼我的委託價目表"></a><button type="button" class="egg-x" aria-label="關閉">✕</button></div></div>';
+      '<div id="egg-pop" role="dialog" aria-modal="true" aria-label="彩蛋"><div class="egg-box"><a href="price.html"><img src="images/egg-pop.jpg" alt="老闆，看看我。我快要吃不起飯了，看一眼我的委託價目表"></a><button type="button" class="egg-x" aria-label="關閉">✕</button></div></div>';
     while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
-    var pop=document.getElementById('egg-pop');
-    function close(){pop.classList.remove('on');}
-    document.getElementById('egg-peek').addEventListener('click',function(){pop.classList.add('on');});
+    var pop=document.getElementById('egg-pop'),peek=document.getElementById('egg-peek'),setInert=function(keep,on){[].forEach.call(document.body.children,function(c){if(c!==keep)c.inert=on;});};
+    function close(){if(!pop.classList.contains('on'))return;pop.classList.remove('on');setInert(pop,false);peek.focus();}
+    peek.addEventListener('click',function(){pop.classList.add('on');setInert(pop,true);pop.querySelector('.egg-x').focus();});
     pop.querySelector('.egg-x').addEventListener('click',close);
     pop.addEventListener('click',function(e){if(e.target===pop)close();});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+  if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
+})();
+
+(function(){
+  var K='jr-paused',de=document.documentElement,on=false;
+  try{on=localStorage.getItem(K)==='1';}catch(e){}
+  de.classList.toggle(K,on);
+  function T(x){return window.JessI18n?JessI18n.t(x):x;}
+  function init(){
+    var st=document.createElement('style');
+    st.textContent='.jr-paused #jr-float *,.jr-paused .track{animation-play-state:paused!important}.marquee:focus-within .track{animation-play-state:paused}#jr-pause{display:block;margin:14px auto 0;padding:6px 16px;border:1.5px solid #5A2E3E;border-radius:999px;background:#fff;color:#5A2E3E;font:inherit;font-size:.85rem;cursor:pointer}';
+    document.head.appendChild(st);
+    var foot=document.querySelector('footer .foot')||document.querySelector('footer');if(!foot)return;
+    var b=document.createElement('button');b.type='button';b.id='jr-pause';b.setAttribute('data-no-i18n','');
+    function label(){b.textContent=T(on?'播放動畫':'暫停動畫');b.setAttribute('aria-pressed',String(on));}
+    label();
+    b.addEventListener('click',function(){on=!on;de.classList.toggle(K,on);try{localStorage.setItem(K,on?'1':'0');}catch(e){}label();});
+    document.addEventListener('jess-lang-change',label);
+    foot.appendChild(b);
   }
   if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 })();
