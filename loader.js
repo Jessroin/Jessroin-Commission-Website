@@ -112,23 +112,3 @@
   }
   if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 })();
-
-(function(){
-  var K='jr-paused',de=document.documentElement,on=false;
-  try{on=localStorage.getItem(K)==='1';}catch(e){}
-  de.classList.toggle(K,on);
-  function T(x){return window.JessI18n?JessI18n.t(x):x;}
-  function init(){
-    var st=document.createElement('style');
-    st.textContent='.jr-paused #jr-float *,.jr-paused .track{animation-play-state:paused!important}.marquee:focus-within .track{animation-play-state:paused}#jr-pause{display:block;margin:14px auto 0;padding:6px 16px;border:1.5px solid #5A2E3E;border-radius:999px;background:#fff;color:#5A2E3E;font:inherit;font-size:.85rem;cursor:pointer}';
-    document.head.appendChild(st);
-    var foot=document.querySelector('footer .foot')||document.querySelector('footer');if(!foot)return;
-    var b=document.createElement('button');b.type='button';b.id='jr-pause';b.setAttribute('data-no-i18n','');
-    function label(){b.textContent=T(on?'播放動畫':'暫停動畫');b.setAttribute('aria-pressed',String(on));}
-    label();
-    b.addEventListener('click',function(){on=!on;de.classList.toggle(K,on);try{localStorage.setItem(K,on?'1':'0');}catch(e){}label();});
-    document.addEventListener('jess-lang-change',label);
-    foot.appendChild(b);
-  }
-  if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
-})();

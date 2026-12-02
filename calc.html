@@ -453,6 +453,9 @@
                     <button onclick="copyReceiptText()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 text-xs transition">
                         <i class="fa-regular fa-copy" aria-hidden="true"></i> 複製文字結算單
                     </button>
+                    <button type="button" onclick="copyTotalLine()" class="w-full bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 font-medium py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs transition">
+                        <i class="fa-regular fa-clipboard" aria-hidden="true"></i> 複製結算(委託表單填寫使用)
+                    </button>
                     <button onclick="downloadReceiptImage()" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-medium py-2 rounded-xl flex items-center justify-center gap-1.5 text-xs transition">
                         <i class="fa-solid fa-file-image" aria-hidden="true"></i> 下載圖片 (PNG 圖檔)
                     </button>
@@ -1052,6 +1055,36 @@
 
             showToast('已複製結算單文字至剪貼簿！');
         }
+
+        function totalLine(items) {
+            const groups = [];
+            items.forEach(it => {
+                const key = it.multiplier + it.usageLabel + it.isUrgent;
+                let g = groups.find(x => x.key === key);
+                if (!g) groups.push(g = { key, items: [], sum: 0, it });
+                g.items.push(`${it.title}/${it.basePrice}` + it.addons.map(a => `+${a.name}/${a.price}`).join(''));
+                g.sum += it.totalPrice;
+            });
+            const parts = groups.map(g => `(${g.items.join('+')})x${g.it.multiplier}${g.it.usageLabel.replace(/\s*\(.*\)$/, '')}` + (g.it.isUrgent ? 'x1.5加急' : ''));
+            const total = groups.reduce((s, g) => s + g.sum, 0);
+            return parts.join('+') + '=' + total;
+        }
+
+        function copyTotalLine() {
+            if (receiptItems.length === 0) {
+                showToast('結算單目前為空，請先加入項目！', true);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = totalLine(receiptItems);
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('已複製結算！');
+        }
+
+        console.assert(totalLine([{title:'QQ人',basePrice:600,addons:[],multiplier:2,usageLabel:'普通商用 (x2.0)',isUrgent:false,totalPrice:1200},{title:'頭貼',basePrice:1000,addons:[{name:'道具',price:200}],multiplier:2,usageLabel:'普通商用 (x2.0)',isUrgent:false,totalPrice:2400}])==='(QQ人/600+頭貼/1000+道具/200)x2普通商用=3600');
 
         function escapeHtml(str) {
             return (str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -41,7 +41,6 @@
 .lb-btn:hover{color:var(--berry)}
 .lb-close{top:12px;right:14px;font-size:1.4rem;padding:0}
 .lb-prev{left:12px;top:50%;transform:translateY(-50%)}.lb-next{right:12px;top:50%;transform:translateY(-50%)}
-.lb-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-weight:700;line-height:1.6;padding:0 70px}
 @media(max-width:560px){.lb{padding:56px 12px 60px}.lb-prev{left:6px}.lb-next{right:6px}}
 .polaroid.zoomable{cursor:zoom-in}
 .polaroid.zoomable:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
@@ -195,7 +194,6 @@
       big.src=it.src;
     }else lb.img.src=it.src;
     lb.img.alt=it.name||(s.name+' '+(s.cur+1));
-    lb.cap.textContent=it.name||(s.name+(n>1?' '+(s.cur+1)+' / '+n:''));
     lb.prev.hidden=lb.next.hidden=(n<2);
   }
   var setInert=function(keep,on){[].forEach.call(document.body.children,function(c){if(c!==keep)c.inert=on;});}
@@ -213,17 +211,17 @@
   function lbOpen(name,imgs,start,opener){
     if(!lb){
       var root=el('div','lb');root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','作品放大檢視');
-      var img=el('img','lb-img'),cap=el('div','lb-cap');
+      var img=el('img','lb-img');
       var close=el('button','lb-btn lb-close');close.type='button';close.textContent='✕';close.setAttribute('aria-label','關閉');
       var prev=el('button','lb-btn lb-prev');prev.type='button';prev.textContent='‹';prev.setAttribute('aria-label','上一張');
       var next=el('button','lb-btn lb-next');next.type='button';next.textContent='›';next.setAttribute('aria-label','下一張');
-      [img,cap,close,prev,next].forEach(function(x){root.appendChild(x);});
-      root.addEventListener('click',function(e){if(e.target===root||e.target===cap)lbClose();});
+      [img,close,prev,next].forEach(function(x){root.appendChild(x);});
+      root.addEventListener('click',function(e){if(e.target===root)lbClose();});
       close.addEventListener('click',lbClose);
       prev.addEventListener('click',function(){lbShow(lbState.cur-1);});
       next.addEventListener('click',function(){lbShow(lbState.cur+1);});
       document.body.appendChild(root);
-      lb={root:root,img:img,cap:cap,close:close,prev:prev,next:next};
+      lb={root:root,img:img,close:close,prev:prev,next:next};
     }
     lbState={name:name,imgs:imgs,cur:0};lbOpener=opener;
     lbShow(start);
