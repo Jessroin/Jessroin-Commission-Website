@@ -101,7 +101,7 @@
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     var wrap=document.createElement('div');
     wrap.innerHTML='<button type="button" id="egg-peek" aria-label="小彩蛋"><img src="images/egg-peek.jpg" alt=""></button>'+
-      '<div id="egg-pop" role="dialog" aria-modal="true" aria-label="彩蛋"><div class="egg-box"><a href="price.html"><img src="images/egg-pop.jpg" alt="老闆，看看我。我快要吃不起飯了，看一眼我的委託價目表"></a><button type="button" class="egg-x" aria-label="關閉">✕</button></div></div>';
+      '<div id="egg-pop" role="dialog" aria-modal="true" aria-label="彩蛋"><div class="egg-box"><a href="price"><img src="images/egg-pop.jpg" alt="老闆，看看我。我快要吃不起飯了，看一眼我的委託價目表"></a><button type="button" class="egg-x" aria-label="關閉">✕</button></div></div>';
     while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
     var pop=document.getElementById('egg-pop'),peek=document.getElementById('egg-peek'),setInert=function(keep,on){[].forEach.call(document.body.children,function(c){if(c!==keep)c.inert=on;});};
     function close(){if(!pop.classList.contains('on'))return;pop.classList.remove('on');setInert(pop,false);peek.focus();}
